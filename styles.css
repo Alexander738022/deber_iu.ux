@@ -1,0 +1,96 @@
+/* ==========================================
+   ESTILOS GENERALES Y BASE (Móvil Primero)
+   ========================================== */
+
+/* 1. Estructura base de la tarjeta (Paso 1) */
+.card {
+  display: flex;
+  /* 2. Móvil: Dirección en columna. Imagen arriba, texto abajo (Paso 2) */
+  flex-direction: column; 
+  background-color: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  max-width: 350px; /* Ajuste inicial para móvil */
+  margin: 20px auto;
+  font-family: sans-serif;
+}
+
+/* Estilos de la imagen */
+.card-img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+/* Contenedor de la información */
+.card-info {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.card-title {
+  margin-top: 0;
+  margin-bottom: 10px;
+  color: #333;
+}
+
+.card-text {
+  color: #666;
+  line-height: 1.5;
+  margin-bottom: 20px;
+}
+
+/* 5. Widgets: Botones sociales (Paso 5) */
+.card-widgets {
+  display: flex;
+  gap: 10px; /* Separación entre botones */
+}
+
+.btn-social {
+  border: none;
+  border-radius: 50%;
+  width: 35px;
+  height: 35px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.btn-fb { background-color: #3b5998; }
+.btn-tw { background-color: #1da1f2; }
+.btn-ig { background-color: #e1306c; }
+
+.btn-social:hover {
+  opacity: 0.9;
+}
+
+
+/* ==========================================
+   RESPONSIVE DESIGN / DESKTOP
+   ========================================== */
+
+/* 3. Desktop: Media query para pantallas medianas/grandes (Paso 3) */
+@media (min-width: 768px) {
+  .card {
+    /* 4. Cambio: Alineación lateral (Paso 4) */
+    flex-direction: row; 
+    max-width: 700px; /* Ampliamos el ancho máximo en escritorio */
+  }
+
+  /* Ajustamos las proporciones en escritorio */
+  .card-img {
+    width: 45%; /* La imagen toma casi la mitad */
+    height: auto; /* Mantiene la proporción de altura */
+  }
+
+  .card-info {
+    width: 55%; /* El texto toma el resto del espacio */
+  }
+}

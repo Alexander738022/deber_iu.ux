@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GRILLA DE TARJETAS RESPONSIVAS</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* --- ESTILOS GENERALES --- */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 40px 20px;
+            background-color: #0b1120; /* Fondo oscuro */
+            color: #e0e6ed;
+        }
+
+        /* ==========================================
+           NUEVO: CONTENEDOR DE TARJETAS (GRID)
+           ========================================== */
+        .cards-container {
+            display: grid;
+            grid-template-columns: 1fr; /* Una sola columna en móvil */
+            gap: 30px; /* Espacio entre tarjetas */
+            max-width: 1200px; /* Ancho máximo de la sección */
+            margin: 0 auto;
+        }
+
+        /* En pantallas grandes, las tarjetas se adaptan */
+        @media (min-width: 1024px) {
+            .cards-container {
+                /* Si quieres que se vean en columnas independientes puedes usar grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); */
+                /* En este caso, al ser horizontales y grandes en desktop, se listan hacia abajo elegantemente */
+                max-width: 800px; 
+            }
+        }
+
+        /* ==========================================
+           COMPONENTE CARD (Mobile-First)
+           ========================================== */
+        .card {
+            display: flex;
+            flex-direction: column; /* 2. Móvil Base: Vertical */
+            background-color: #1a2236; /* Fondo de la tarjeta */
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            width: 100%;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px); /* Efecto sutil al pasar el mouse */
+        }
+
+        /* Estilos de la imagen */
+        .card-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Bloque de texto .card-info */
+        .card-info {
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .card-title {
+            font-size: 20px;
+            margin-top: 0;
+            margin-bottom: 12px;
+            color: #ffffff;
+        }
+
+        .card-text {
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 24px;
+            color: #a0aec0;
+        }
+
+        /* 5. Widgets: Botones sociales */
+        .card-widgets {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn-social {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 36px;
+            height: 36px;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+            color: #ffffff;
+            text-decoration: none;
+        }
+
+        .btn-social:hover {
+            transform: scale(1.1);
+        }
+
+        .btn-fb { background-color: #3b5998; }
+        .btn-tw { background-color: #1da1f2; }
+        .btn-ig { background-color: #e1306c; }
+
+        /* ==========================================
+           RESPONSIVE DESIGN (Desktop)
+           ========================================== */
+        /* 3. Punto de Quiebre */
+        @media (min-width: 768px) {
+            .card {
+                /* 4. Cambio: Horizontal */
+                flex-direction: row; 
+                height: 250px; /* Altura fija para que todas las tarjetas sean simétricas */
+            }
+
+            .card-img {
+                width: 40%; 
+                height: 100%;
+            }
+
+            .card-info {
+                width: 60%;
+                padding: 30px;
+            }
+
+            .card-title {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="cards-container">
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?w=500&auto=format&fit=crop&q=60" alt="Desarrollo Web" class="card-img">
+            <div class="card-info">
+                <h2 class="card-title">Desarrollo Frontend</h2>
+                <p class="card-text">
+                    Aprende a maquetar componentes modernos y responsivos utilizando las mejores prácticas de CSS Grid, Flexbox y metodologías Mobile-First.
+                </p>
+                <div class="card-widgets">
+                    <a href="#" class="btn-social btn-fb" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="btn-social btn-tw" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="btn-social btn-ig" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+
+<div class="card">
+    <img src="https://picsum.photos/id/180/500/350" alt="Diseño UI/UX" class="card-img">
+    <div class="card-info">
+        <h2 class="card-title">Diseño UI / UX</h2>
+        <p class="card-text">
+            Optimiza la experiencia de tus usuarios creando wireframes limpios y prototipos interactivos antes de lanzar tus aplicaciones al mercado.
+        </p>
+        <div class="card-widgets">
+            <a href="#" class="btn-social btn-fb" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="btn-social btn-tw" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="btn-social btn-ig" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        </div>
+    </div>
+</div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=500&auto=format&fit=crop&q=60" alt="Optimización SEO" class="card-img">
+            <div class="card-info">
+                <h2 class="card-title">Optimización de Rendimiento</h2>
+                <p class="card-text">
+                    Mejora la velocidad de carga de tus tarjetas y sitios web optimizando imágenes, estructurando el código de forma lógica y usando CSS limpio.
+                </p>
+                <div class="card-widgets">
+                    <a href="#" class="btn-social btn-fb" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="btn-social btn-tw" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="btn-social btn-ig" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>
